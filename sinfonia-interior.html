@@ -143,6 +143,14 @@ footer a{color:rgba(236,216,171,.6);text-decoration:underline;font-size:11px;mar
 @media(min-width:861px){.cuerpos{margin-left:-90px;margin-right:-90px;padding:40px 44px 36px}.cuerpos-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px}.cuerpos-chips{justify-content:flex-start}.cuerpos-hint{text-align:left}}
 @media(max-width:480px){.cuerpos{margin-left:-14px;margin-right:-14px;padding:26px 14px 24px}.cuerpos-info{min-height:360px}.cuerpos-info h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.cuerpos-float,.cuerpos-floor,.cdot i{animation:none}}
+#c1{--cc:#E0505E}#c2{--cc:#F29A47}#c3{--cc:#F2CB4B}#c4{--cc:#5DB872}#c5{--cc:#4F9BE0}#c6{--cc:#6A6EE0}#c7{--cc:#B070DE}
+.chakra-btn{--cc:#ECD8AB;display:inline-block;padding:9px 16px;margin-top:12px;border:1px solid color-mix(in srgb,var(--cc) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--cc) 55%,transparent);border-radius:999px;background:color-mix(in srgb,var(--cc) 7%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--cc) 30%,transparent);animation:cbglow 4.5s ease-in-out infinite;transition:box-shadow .4s,background .4s,border-color .4s}
+.chakra-btn:hover{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 16%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--cc) 55%,transparent)}
+@keyframes cbglow{0%,100%{box-shadow:0 0 8px color-mix(in srgb,var(--cc) 20%,transparent)}50%{box-shadow:0 0 18px color-mix(in srgb,var(--cc) 42%,transparent)}}
+.cuerpos-info .ci-a a.ci-w{border-color:color-mix(in srgb,var(--c) 70%,transparent);border-radius:999px;background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent);animation:cbglow2 4.5s ease-in-out infinite;color:#FAF0E5}
+.cuerpos-info .ci-a a.ci-w:hover{background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--c) 65%,transparent)}
+@keyframes cbglow2{0%,100%{box-shadow:0 0 10px color-mix(in srgb,var(--c) 22%,transparent)}50%{box-shadow:0 0 22px color-mix(in srgb,var(--c) 50%,transparent)}}
+@media(prefers-reduced-motion:reduce){.chakra-btn,.cuerpos-info .ci-a a.ci-w{animation:none}}
 #cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#3D2314;border-top:2px solid;border-image:linear-gradient(90deg,#C8956C,#ECD8AB,#C8956C) 1;padding:20px 24px;display:none;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;font-family:'Montserrat',Arial,sans-serif}
 #cookie-banner.visible{display:flex}
 #cookie-banner p{color:#FAF0E5;font-size:13px;line-height:1.6;margin:0;max-width:560px;flex:1 1 320px}
@@ -314,21 +322,21 @@ footer a{color:rgba(236,216,171,.6);text-decoration:underline;font-size:11px;mar
       <div class="cuerpos-fig">
         <div class="cuerpos-float">
           <div class="cuerpos-glow"></div>
-          <img src="/sinfonia-cuerpos.png" alt="Dos figuras, una masculina y una femenina, con los siete chakras de la corona a la raíz" width="1641" height="1902" loading="lazy" decoding="async">
-<button type="button" class="cdot" data-i="0" style="--c:#E0505E;left:16.8%;top:50.2%" aria-label="Chakra raíz" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="0" style="--c:#E0505E;left:81.5%;top:47.4%" aria-label="Chakra raíz" aria-pressed="false" tabindex="-1"><i></i></button>
-<button type="button" class="cdot" data-i="1" style="--c:#F29A47;left:16.8%;top:42.7%" aria-label="Chakra sacro" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="1" style="--c:#F29A47;left:81.5%;top:39.0%" aria-label="Chakra sacro" aria-pressed="false" tabindex="-1"><i></i></button>
-<button type="button" class="cdot" data-i="2" style="--c:#F2CB4B;left:16.8%;top:33.5%" aria-label="Chakra plexo solar" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="2" style="--c:#F2CB4B;left:81.5%;top:31.8%" aria-label="Chakra plexo solar" aria-pressed="false" tabindex="-1"><i></i></button>
-<button type="button" class="cdot" data-i="3" style="--c:#5DB872;left:16.8%;top:24.4%" aria-label="Chakra corazón" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="3" style="--c:#5DB872;left:81.5%;top:25.0%" aria-label="Chakra corazón" aria-pressed="false" tabindex="-1"><i></i></button>
-<button type="button" class="cdot" data-i="4" style="--c:#4F9BE0;left:16.8%;top:17.0%" aria-label="Chakra garganta" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="4" style="--c:#4F9BE0;left:81.5%;top:18.2%" aria-label="Chakra garganta" aria-pressed="false" tabindex="-1"><i></i></button>
-<button type="button" class="cdot" data-i="5" style="--c:#6A6EE0;left:16.8%;top:9.2%" aria-label="Chakra tercer ojo" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="5" style="--c:#6A6EE0;left:81.5%;top:11.2%" aria-label="Chakra tercer ojo" aria-pressed="false" tabindex="-1"><i></i></button>
-<button type="button" class="cdot" data-i="6" style="--c:#B070DE;left:16.8%;top:1.6%" aria-label="Chakra corona" aria-pressed="false"><i></i></button>
-<button type="button" class="cdot" data-i="6" style="--c:#B070DE;left:81.5%;top:0.7%" aria-label="Chakra corona" aria-pressed="false" tabindex="-1"><i></i></button>
+          <img src="/sinfonia-cuerpos.svg" alt="Dos figuras, una masculina y una femenina, con los siete chakras de la corona a la raíz" width="3444" height="3954" loading="lazy" decoding="async">
+<button type="button" class="cdot" data-i="0" style="--c:#E0505E;left:18.35%;top:50.1%" aria-label="Chakra raíz" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="0" style="--c:#E0505E;left:80.02%;top:47.3%" aria-label="Chakra raíz" aria-pressed="false" tabindex="-1"><i></i></button>
+<button type="button" class="cdot" data-i="1" style="--c:#F29A47;left:18.35%;top:42.9%" aria-label="Chakra sacro" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="1" style="--c:#F29A47;left:80.02%;top:39.3%" aria-label="Chakra sacro" aria-pressed="false" tabindex="-1"><i></i></button>
+<button type="button" class="cdot" data-i="2" style="--c:#F2CB4B;left:18.35%;top:34.0%" aria-label="Chakra plexo solar" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="2" style="--c:#F2CB4B;left:80.02%;top:32.4%" aria-label="Chakra plexo solar" aria-pressed="false" tabindex="-1"><i></i></button>
+<button type="button" class="cdot" data-i="3" style="--c:#5DB872;left:18.35%;top:25.3%" aria-label="Chakra corazón" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="3" style="--c:#5DB872;left:80.02%;top:25.8%" aria-label="Chakra corazón" aria-pressed="false" tabindex="-1"><i></i></button>
+<button type="button" class="cdot" data-i="4" style="--c:#4F9BE0;left:18.35%;top:18.1%" aria-label="Chakra garganta" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="4" style="--c:#4F9BE0;left:80.02%;top:19.3%" aria-label="Chakra garganta" aria-pressed="false" tabindex="-1"><i></i></button>
+<button type="button" class="cdot" data-i="5" style="--c:#6A6EE0;left:18.35%;top:10.6%" aria-label="Chakra tercer ojo" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="5" style="--c:#6A6EE0;left:80.02%;top:12.5%" aria-label="Chakra tercer ojo" aria-pressed="false" tabindex="-1"><i></i></button>
+<button type="button" class="cdot" data-i="6" style="--c:#B070DE;left:18.35%;top:3.3%" aria-label="Chakra corona" aria-pressed="false"><i></i></button>
+<button type="button" class="cdot" data-i="6" style="--c:#B070DE;left:80.02%;top:2.4%" aria-label="Chakra corona" aria-pressed="false" tabindex="-1"><i></i></button>
         </div>
         <div class="cuerpos-floor"></div>
       </div>
@@ -558,7 +566,7 @@ function render(i){
   var wa=li.querySelector('.chakra-btn');
   var h='<span class="ci-n" style="--c:'+cols[i]+'">Audio 0'+(i+1)+'</span><h3>'+esc(word)+'</h3><span class="ci-t">'+esc(strong.slice(1).join(' · '))+'</span><span class="ci-s">'+esc(sans)+'</span><p>'+esc(body)+'</p>';
   if(instr)h+='<p class="ci-i">'+esc(instr.textContent)+'</p>';
-  h+='<div class="ci-a"><a href="#c'+(i+1)+'">Ver en el recorrido</a>'+(wa?'<a class="ci-w" href="'+wa.getAttribute('href')+'" target="_blank" rel="noopener">Quiero empezar con este chakra</a>':'')+'</div>';
+  h+='<div class="ci-a" style="--c:'+cols[i]+'"><a href="#c'+(i+1)+'">Ver en el recorrido</a>'+(wa?'<a class="ci-w" href="'+wa.getAttribute('href')+'" target="_blank" rel="noopener">Quiero empezar con este chakra</a>':'')+'</div>';
   info.innerHTML=h;
 }
 function select(i,user){
@@ -581,5 +589,7 @@ select(0,false);
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;visible?start():stop()},{threshold:.35}).observe(root)}
 })();
 </script>
+<script src="/cursor-espiral.js" defer></script>
+<script src="/experiencia.js" defer></script>
 </body>
 </html>

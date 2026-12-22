@@ -30,8 +30,30 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--cr:#FAF0E5;--crd:#EDE0D0;--cbr:#3D2314;--cac:#800C3B;--cg:#ECD8AB;--cbd:#B8860B;--ct:#69402F;--cw:#69402F}
 body{background:var(--cr);color:var(--cbr);font-family:'Montserrat',Arial,sans-serif;font-weight:300;line-height:1.9;overflow-x:hidden}
-.qs-halo{position:absolute;inset:-40px;background:radial-gradient(ellipse at center,rgba(236,216,171,.18) 0%,transparent 65%);pointer-events:none}
-@media(max-width:480px){.qs-halo{inset:-16px}}
+.qs-quote{margin:34px 0;padding:6px 0 6px 28px;border-left:2px solid rgba(200,149,108,.55);font-family:'Lora',serif;font-style:italic;font-size:clamp(22px,3.2vw,30px);line-height:1.5;color:var(--cbr);position:relative}
+.qs-quote:before{content:'\201C';position:absolute;left:-2px;top:-26px;font-size:64px;color:rgba(200,149,108,.45);line-height:1}
+.qs-tl{list-style:none;position:relative;margin:8px 0 30px;padding-left:34px}
+.qs-tl:before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,rgba(200,149,108,.2),rgba(200,149,108,.7),rgba(200,149,108,.2))}
+.qs-tl li{position:relative;padding:9px 0}
+.qs-tl li:before{content:'';position:absolute;left:-30px;top:17px;width:11px;height:11px;border-radius:50%;background:#FAF0E5;border:1.5px solid #C8956C;box-shadow:0 0 0 4px rgba(236,216,171,.35),0 0 14px rgba(236,216,171,.8)}
+.qs-tl b{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cac);margin-bottom:2px}
+.qs-tl span{font-family:'Lora',serif;font-size:17px;color:var(--cbr)}
+.qs-pils{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+.qs-pil{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 14px 22px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(236,216,171,.22));border:1px solid rgba(200,149,108,.28);box-shadow:0 10px 26px rgba(105,64,47,.07);transition:transform .5s,box-shadow .5s}
+.qs-pil:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(105,64,47,.13)}
+.qs-pil img{height:92px;width:auto;max-width:78%;object-fit:contain;opacity:.92;filter:drop-shadow(0 0 10px rgba(236,216,171,.8))}
+.qs-pil span{font-family:'Lora',serif;font-size:15px;line-height:1.4;color:var(--cbr)}
+.qs-hum{margin:22px 0;padding:34px 30px;border:1px solid rgba(188,206,163,.7);border-radius:20px;background:linear-gradient(160deg,rgba(188,206,163,.28),rgba(250,240,229,.4))}
+@media(max-width:700px){.qs-pils{grid-template-columns:repeat(2,1fr)}.qs-hum{padding:26px 20px}}
+.qs-photo{position:relative;width:100%;max-width:640px;margin:8px auto 44px;isolation:isolate}
+.qs-photo img{position:relative;z-index:2;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 85%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 85%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.qs-halo{position:absolute;z-index:0;inset:-12% -16%;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(236,216,171,.75) 0%,rgba(232,196,150,.35) 40%,transparent 72%);filter:blur(22px);animation:qsb 7s ease-in-out infinite}
+.qs-side{position:absolute;z-index:1;top:-4%;bottom:-4%;width:46%;pointer-events:none;filter:blur(26px);animation:qsb 7s ease-in-out infinite}
+.qs-side-l{left:-26%;background:radial-gradient(ellipse at 74% 50%,rgba(236,200,150,.7),transparent 68%)}
+.qs-side-r{right:-26%;background:radial-gradient(ellipse at 26% 50%,rgba(240,214,170,.7),transparent 68%);animation-delay:-3.5s}
+@keyframes qsb{0%,100%{opacity:.7}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.qs-halo,.qs-side{animation:none}}
+@media(max-width:1000px){.qs-photo{margin-bottom:32px;overflow:hidden}.qs-halo{inset:-4% -4%}.qs-side-l{left:-8%}.qs-side-r{right:-8%}}
 a{color:var(--cac);text-decoration:none}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:100;background:rgba(250,240,229,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,149,108,.2);padding:16px 32px;display:flex;justify-content:space-between;align-items:center}
@@ -148,19 +170,22 @@ footer a{color:rgba(236,216,171,.6);text-decoration:underline;font-size:11px;mar
     <p class="lead">Antes de un título, hubo un camino.</p>
   </div>
 
-  <div class="block">
-    <div style="position:relative;width:100%;max-width:520px;margin:0 auto 32px">
+  <div class="block" data-rv>
+    <div class="qs-photo">
       <div class="qs-halo"></div>
-      <img src="/quien-soy-foto.jpg" alt="Lady Loana Hipnoterapia" style="position:relative;width:100%;display:block;border-radius:14px" loading="lazy" decoding="async">
+      <div class="qs-side qs-side-l"></div><div class="qs-side qs-side-r"></div>
+      <img src="/quien-soy-sala.jpg" alt="Lady Loana Hipnoterapia sentada en un sillón de madera en una sala luminosa" width="2220" height="1944" loading="lazy" decoding="async">
     </div>
     <h2>Cómo empezó, sin que yo lo supiera</h2>
     <p>Nací en Bogotá, y parte de mi infancia la viví en Antioquia, rodeada de devoción y berraquera. Entre esos dos lugares se tejió gran parte de quién soy: abuelos amorosos, y conversaciones que todavía hoy nos conectan profundamente. Tuve también una abuela muy especial. Ya no está físicamente, pero su sensibilidad sigue conmigo.</p>
     <p>Desde niña percibí cosas que no entendía. Sensaciones que a veces me abrumaban. Con el tiempo aprendí a nombrar eso como clarisensibilidad, pero entonces solo era una parte mía que todavía no encontraba su lugar.</p>
+    <blockquote class="qs-quote" data-rv>Sentía que había algo más grande guiando mi mente, mi energía, mi cuerpo.</blockquote>
     <p>A los 14, entre las lecturas de Brian Weiss y la música vibracional de Ivan Donalson, algo despertó en mí. Sentía que había algo más grande guiando mi mente, mi energía, mi cuerpo, una intuición que después encontré nombrada en la teoría sintérgica de Jacobo Grinberg: la idea de que la vibración desde la que habitamos la vida define lo que manifestamos. No sabía entonces que esa sensibilidad temprana sería el inicio de mi camino.</p>
   </div>
 
-  <div class="block">
+  <div class="block" data-rv>
     <h2>El camino hasta la hipnoterapia</h2>
+    <ol class="qs-tl"><li data-rv="0"><b>A los 14</b><span>Algo despertó en mí</span></li><li data-rv="90"><b>A los 19</b><span>Tarot Sanador Ancestral, con Gina Ardila</span></li><li data-rv="180"><b>A los 20</b><span>Formación como Terapeuta Holística</span></li><li data-rv="270"><b>A los 22</b><span>Profesional en Turismo con Enfoque Social</span></li><li data-rv="360"><b>A los 24</b><span>Llega la hipnoterapia</span></li><li data-rv="450"><b>En 2025</b><span>Recibo mi certificado de Palo Alto School of Hypnotherapy</span></li></ol>
     <p>Antes de la hipnoterapia, hubo otros caminos que también forman parte de quien soy. A los 19 empecé estudiando Tarot Sanador Ancestral con Gina Ardila, y al año siguiente profundicé con ella en mi formación como Terapeuta Holística, ampliando las herramientas con las que podía acompañar a otros. A los 22 me gradué como Profesional en Turismo con Enfoque Social en la <a href="https://www.universidadmayor.edu.co/" target="_blank" rel="noopener">Universidad Colegio Mayor de Cundinamarca</a>, un camino que próximamente quiero expandir junto a la hipnoterapia.</p>
     <p>A los 24 llegó la hipnoterapia, y ahí volví a conectar con las ganas de servir que me trajeron hasta aquí desde el principio. El trabajo con el subconsciente y la regresión se convirtieron en mi forma de acompañar un cambio real: desprogramar patrones automáticos, y reprogramar hacia algo más expansivo, más ligero, más tuyo. Hoy sigue siendo, hasta ahora, mi manera más completa de servir. Y es el centro de todo lo que hago.</p>
     <p>A veces me preguntan por qué elegí la hipnoterapia. La verdad es que la hipnoterapia me eligió a mí.</p>
@@ -168,20 +193,21 @@ footer a{color:rgba(236,216,171,.6);text-decoration:underline;font-size:11px;mar
     <p>La hipnoterapia me permitió entrar ahí: a memorias, emociones y velos que había guardado por años sin saberlo. Pude transformar creencias, aliviar mi cuerpo, soltar lo que pesaba, y reprogramar mi mente hacia algo más luminoso, algo que sigo expandiendo todos los días.</p>
   </div>
 
-  <div class="block">
+  <div class="block" data-rv>
     <h2>Por eso hago lo que hago</h2>
     <p>Porque sé, desde mi propia historia, que no venimos a repetir dolores, sino a transformarlos.</p>
     <p>Hoy acompaño a quienes sienten el llamado de reprogramar su mente para alinearse con la vida que realmente desean: soltando miedos, liberando emociones tóxicas, transformando patrones, recuperando claridad, resignificando memorias, y permitiéndose avanzar hacia su versión más luminosa.</p>
+    <div class="qs-pils"><div class="qs-pil" data-rv="0"><img src="/qs-ico-soltar.png" alt="" loading="lazy"><span>Soltar miedos</span></div><div class="qs-pil" data-rv="50"><img src="/qs-ico-liberar.png" alt="" loading="lazy"><span>Liberar emociones</span></div><div class="qs-pil" data-rv="100"><img src="/qs-ico-transformar.png" alt="" loading="lazy"><span>Transformar patrones</span></div><div class="qs-pil" data-rv="150"><img src="/qs-ico-claridad.png" alt="" loading="lazy"><span>Recuperar claridad</span></div><div class="qs-pil" data-rv="200"><img src="/qs-ico-memorias.png" alt="" loading="lazy"><span>Resignificar memorias</span></div><div class="qs-pil" data-rv="250"><img src="/qs-ico-luminosa.png" alt="" loading="lazy"><span>Avanzar hacia tu versión más luminosa</span></div></div>
   </div>
 
-  <div class="block">
+  <div class="block" data-rv>
     <h2>Mi encuentro con Isabela Tena</h2>
     <p>En 2025 coincidí con Isabela Tena en Barcelona. Fue ella quien me entregó, en persona, mi certificado de <a href="https://www.pasoh.com/" target="_blank" rel="noopener">Palo Alto School of Hypnotherapy</a>, donde fue mi maestra desde mis primeras clases. De todo el grupo, la coincidencia quiso que fuera ella misma quien pudiera dármelo así, cara a cara.</p>
     <p>Conversar con ella ese día fue de esas cosas que se quedan. Isabela es una mujer fuerte, inteligente, con un recorrido admirable, y su propia historia está profundamente ligada a la del <a href="https://www.brianweiss.com/" target="_blank" rel="noopener">Dr. Brian Weiss</a>: formó parte de su generación de entrenadores en Nueva York, y cuenta que vivió con él una de las experiencias más transformadoras de su camino. Desde mis primeras tareas como alumna, Isabela reconocía, bajo su propio criterio, el cuidado y la dedicación que le ponía a cada una. Sentí que era una señal clara de que este era mi camino, aquí y ahora.</p>
     <img src="/isabela-lady-loana.jpg" alt="Isabela Tena entregando en persona a Lady Loana su certificado de Palo Alto School of Hypnotherapy, Barcelona, 2025" style="width:100%;border-radius:8px;margin:24px 0;display:block" loading="lazy" decoding="async">
   </div>
 
-  <div class="block">
+  <div class="block qs-hum" data-rv>
     <h2>Voluntariado en Humanamente</h2>
     <p>Hoy, además de mi práctica, colaboro como voluntaria en <a href="https://humanamentevenezuela.org/" target="_blank" rel="noopener">Humanamente</a>, una organización sin fines de lucro nacida tras el terremoto de Venezuela en 2026. Apoyo en facilitación y comunicación interna, conectando a personas afectadas con la red de profesionales de salud mental verificados de la organización. Es la misma vocación de acompañar que sostiene todo lo que hago aquí.</p>
   </div>
@@ -190,6 +216,7 @@ footer a{color:rgba(236,216,171,.6);text-decoration:underline;font-size:11px;mar
     <p>Si quieres conocer cómo es acompañar desde este lugar, o identificar qué patrón podría estar dirigiendo tus decisiones, estos son los siguientes pasos.</p>
     <a href="/como-acompano.html" class="cta-btn outline">Cómo acompaño</a>
     <a href="/index.html#tests" class="cta-btn">Descubrir mi patrón</a>
+    <a href="/index.html#productos" class="cta-btn outline">Ver los procesos</a>
   </div>
 
 
@@ -263,5 +290,7 @@ footer a{color:rgba(236,216,171,.6);text-decoration:underline;font-size:11px;mar
 })();
 </script>
 
+<script src="/cursor-espiral.js" defer></script>
+<script src="/experiencia.js" defer></script>
 </body>
 </html>

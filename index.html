@@ -128,10 +128,8 @@
 :root{color-scheme:light}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--cr:#FAF0E5;--crd:#EDE0D0;--cbr:#3D2314;--cbm:#69402F;--cbd:#800C3B;--cac:#C8956C;--cg:#ECD8AB;--cgd:#B8860B;--ct:#69402F;--cw:#FFFFFF}
-body{background:#FAF0E5;color:#3D2314;font-family:'Montserrat',sans-serif;font-weight:300;cursor:none;overflow-x:hidden}
+body{background:#FAF0E5;color:#3D2314;font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden}
 canvas#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;will-change:transform;background:transparent}
-#cursor{position:fixed;width:32px;height:32px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
-#cursor svg{animation:rotateCursor 8s linear infinite}
 @keyframes rotateCursor{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 nav{position:sticky;top:0;z-index:100;background:rgba(250,240,229,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,149,108,.2);padding:16px 48px;display:flex;justify-content:space-between;align-items:center}
 .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;z-index:1001}
@@ -360,8 +358,18 @@ section{padding:100px 48px;max-width:1200px;margin:0 auto}
 @media(max-width:480px){.prod-cta-pay:after,.prod-cta-outline:after{display:none}}
 @media(prefers-reduced-motion:reduce){.prod-card,.prod-photo{transition:none}}
 
+/* Títulos: aparición elegante y alineación */
+.prod-header{text-align:center}
+.sec-title.reveal{transition:opacity .7s ease,transform .7s ease,filter .7s ease,letter-spacing .8s ease}
+.sec-title.reveal:not(.is-visible){filter:blur(3px);letter-spacing:.03em}
+.sec-title em{background:linear-gradient(100deg,currentColor 0%,#C8956C 45%,currentColor 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:emShine 7s ease-in-out infinite}
+@keyframes emShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.sec-title em{animation:none}.sec-title.reveal:not(.is-visible){filter:none;letter-spacing:inherit}}
 /* TESTIMONIOS */
-.test-section-t{background-image:url('/testimonios-bg.jpg');background-size:cover;background-position:center;padding:100px 48px}
+.test-section-t{background:#FAF0E5;position:relative;overflow:hidden;padding:100px 48px}
+.test-section-t:before{content:'';position:absolute;left:0;right:0;top:0;height:min(61.3vw,1000px);background:url('/testimonios-bg.jpg') center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);pointer-events:none}
+.test-inner-t{position:relative;z-index:1}
+.tcard-featured{background:rgba(250,240,229,.74)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .test-inner-t{max-width:1100px;margin:0 auto;text-align:center}
 .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
 .tcard{background:#FAF0E5;padding:44px 32px;text-align:left;position:relative;transition:transform .3s}
@@ -470,6 +478,20 @@ footer{background:#3D2314;padding:56px 48px;text-align:center}
   .prices{grid-template-columns:repeat(2,1fr)}
 }
 
+/* NAV compacto hasta 1200px */
+@media(max-width:1200px){
+  /* NAV — menú hamburguesa */
+  .nav-links{display:none}
+  nav{padding:0 20px}
+  .nav-hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:1001}
+  .nav-hamburger span{display:block;width:22px;height:1.5px;background:#3D2314;transition:all .3s}
+  .nav-mobile-open .nav-hamburger span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+  .nav-mobile-open .nav-hamburger span:nth-child(2){opacity:0}
+  .nav-mobile-open .nav-hamburger span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+  .nav-links.nav-open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;background:#FAF0E5;z-index:1000;align-items:center;justify-content:center;gap:32px;padding:80px 24px;overflow-y:auto}
+  .nav-links.nav-open a{font-size:18px;font-family:'Lora',serif;color:#3D2314}
+}
+
 /* TABLET PORTRAIT / MÓVIL GRANDE — 768px */
 @media(max-width:768px){
   /* NAV — menú hamburguesa */
@@ -484,7 +506,6 @@ footer{background:#3D2314;padding:56px 48px;text-align:center}
   .nav-links.nav-open a{font-size:18px;font-family:'Lora',serif;color:#3D2314}
 
   /* CURSOR — ocultar en táctil */
-  #cursor{display:none}
 
   /* CANVAS — reducir intensidad */
   #stars{opacity:.4}
@@ -614,9 +635,9 @@ footer{background:#3D2314;padding:56px 48px;text-align:center}
 }
 
 /* REVELADO PROGRESIVO AL HACER SCROLL */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
-.reveal-zoom{opacity:0;transform:scale(.96);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal-zoom{opacity:0;transform:scale(.98);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .reveal-zoom.is-visible{opacity:1;transform:scale(1)}
 @media(prefers-reduced-motion:reduce){
   .reveal,.reveal-zoom{opacity:1!important;transform:none!important;transition:none!important}
@@ -750,15 +771,6 @@ footer{background:#3D2314;padding:56px 48px;text-align:center}
   </div>
 </div>
 <canvas id="stars"></canvas>
-<div id="cursor">
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-    <path d="M16,16 m0,-7 a7,7 0 1,1 -0.1,0" stroke="#800C3B" stroke-width="0.8" fill="none" stroke-dasharray="2,2"/>
-    <path d="M16,16 m0,-10 a10,10 0 1,1 -0.1,0" stroke="#ECD8AB" stroke-width="0.5" fill="none" stroke-dasharray="3,3"/>
-    <path d="M16,16 m0,-13 a13,13 0 1,1 -0.1,0" stroke="rgba(128,12,59,0.4)" stroke-width="0.4" fill="none" stroke-dasharray="4,4"/>
-    <circle cx="16" cy="16" r="1.5" fill="#800C3B" opacity="0.8"/>
-    <circle cx="16" cy="9" r="1" fill="#ECD8AB" opacity="0.9"/>
-  </svg>
-</div>
 
 <!-- TEST MODALS -->
 <div id="overlay-t1" class="test-overlay">
@@ -1155,7 +1167,7 @@ footer{background:#3D2314;padding:56px 48px;text-align:center}
       </div>
     </div>
     <div class="prod-visual">
-      <div class="prod-photo bodies"><img src="/sinfonia-cuerpos.png" alt="Sinfonía Interior: cuerpos con los siete chakras" width="1641" height="1902" loading="lazy" decoding="async"><i style="--c:#E0505E;left:16.8%;top:50.2%"></i><i style="--c:#E0505E;left:81.5%;top:47.4%"></i><i style="--c:#F29A47;left:16.8%;top:42.7%"></i><i style="--c:#F29A47;left:81.5%;top:39.0%"></i><i style="--c:#F2CB4B;left:16.8%;top:33.5%"></i><i style="--c:#F2CB4B;left:81.5%;top:31.8%"></i><i style="--c:#5DB872;left:16.8%;top:24.4%"></i><i style="--c:#5DB872;left:81.5%;top:25.0%"></i><i style="--c:#4F9BE0;left:16.8%;top:17.0%"></i><i style="--c:#4F9BE0;left:81.5%;top:18.2%"></i><i style="--c:#6A6EE0;left:16.8%;top:9.2%"></i><i style="--c:#6A6EE0;left:81.5%;top:11.2%"></i><i style="--c:#B070DE;left:16.8%;top:1.6%"></i><i style="--c:#B070DE;left:81.5%;top:0.7%"></i></div>
+      <div class="prod-photo bodies"><img src="/sinfonia-cuerpos.svg" alt="Sinfonía Interior: cuerpos con los siete chakras" width="3444" height="3954" loading="lazy" decoding="async"><i style="--c:#E0505E;left:18.35%;top:50.1%"></i><i style="--c:#E0505E;left:80.02%;top:47.3%"></i><i style="--c:#F29A47;left:18.35%;top:42.9%"></i><i style="--c:#F29A47;left:80.02%;top:39.3%"></i><i style="--c:#F2CB4B;left:18.35%;top:34.0%"></i><i style="--c:#F2CB4B;left:80.02%;top:32.4%"></i><i style="--c:#5DB872;left:18.35%;top:25.3%"></i><i style="--c:#5DB872;left:80.02%;top:25.8%"></i><i style="--c:#4F9BE0;left:18.35%;top:18.1%"></i><i style="--c:#4F9BE0;left:80.02%;top:19.3%"></i><i style="--c:#6A6EE0;left:18.35%;top:10.6%"></i><i style="--c:#6A6EE0;left:80.02%;top:12.5%"></i><i style="--c:#B070DE;left:18.35%;top:3.3%"></i><i style="--c:#B070DE;left:80.02%;top:2.4%"></i></div>
       <div class="prod-num">05</div>
       <div class="prod-price"><span class="price-shimmer">111€</span></div>
       <ul class="prod-inc">
@@ -1443,11 +1455,6 @@ footer{background:#3D2314;padding:56px 48px;text-align:center}
 </footer>
 
 <script>
-// CURSOR
-document.addEventListener('mousemove',e=>{
-  const c=document.getElementById('cursor');
-  if(c){c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'}
-});
 
 // STARS
 const canvas=document.getElementById('stars');
@@ -2023,5 +2030,7 @@ document.addEventListener('DOMContentLoaded', () => interceptPaymentLinks());
 })();
 </script>
 
+<script src="/cursor-espiral.js" defer></script>
+<script src="/experiencia.js" defer></script>
 </body>
 </html>
